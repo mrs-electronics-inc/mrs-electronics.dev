@@ -17,7 +17,7 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Blog',
-					autogenerate: { directory: 'blog' },
+					items: [{ autogenerate: { directory: 'blog' } }],
 				},
 			],
 		}),
