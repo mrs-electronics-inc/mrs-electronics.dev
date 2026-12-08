@@ -1,5 +1,5 @@
 ---
-title: GitLab Tedium is In the Past
+title: GitLab Tedium Is in the Past
 date: 2026-12-04
 authors:
   name: Bennett Moore
@@ -13,11 +13,11 @@ One focus where we have made significant progress in recent months is automation
 
 ## Automated Triage Policies
 
-**Triage**, in the software engineering world, is the process of assessing, categorizing, and prioritizing work. The goal is straightforward: ensure that development of a project continues moving in the right direction as efficiently as possible.
+**Triage**, in the software engineering world, is [the process of assessing, categorizing, and prioritizing work](https://arxiv.org/html/2511.08607v1). The goal is straightforward: ensure that development of a project continues moving in the right direction as efficiently as possible.
 
-In practice, triage takes a _lot_ of time, and it scales with the size of the project. If your project is just a little internal Go tool for some specific task, the triage workload will be next to nothing. However, in a large project with active customers, support requirements, issue backlogs, and multiple developers, triage quickly becomes a full-time job, and we were starting to feel the strain of the latter...
+In practice, triage takes a _lot_ of time, and it scales with the size of the project. If your project is just a little internal Go tool for some specific task, the triage workload will be next to nothing. However, in a large project with active customers, support requirements, issue backlogs, and multiple developers, triage quickly becomes a large job, and we were starting to feel the strain of the latter...
 
-Until we started building with `gitlab-triage`.
+Until we started building with [`gitlab-triage`](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage).
 
 It's not a perfect tool (there are none), and it doesn't do _everything_ for our team--but it has empowered us to both automate the tedious smaller tasks and implement larger automations that were previously unreachable.
 
@@ -57,7 +57,7 @@ This policy helps ensure that issues needing more planning do not get left behin
 
 Now, this policy mostly uses built-in conditions and actions, but you may notice the `ruby: current_iteration?` condition and the `#{assignee_or_author}` variable in the comment action. Those are examples of what makes `gitlab-triage` so powerful: its **extensibility**.
 
-In addition to the pre-builts, `gitlab-triage` allows you to define and import custom Ruby code for use both in conditions and in actions. The [`conditions.ruby`](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#ruby-condition) field accepts any Ruby statement that evaluates to a boolean, and [`actions.comment`](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#comment-action) allows for Ruby interpolation via the `#{}` syntax, which can then be combined with GitLab's [quick actions](https://docs.gitlab.com/user/project/quick_actions/) to do something completely custom.
+In addition to the pre-built [conditions](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#conditions-field) and [actions](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#actions-field), `gitlab-triage` allows you to define and import custom Ruby code. The [`conditions.ruby`](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#ruby-condition) field accepts any Ruby statement that evaluates to a boolean, and [`actions.comment`](https://gitlab.com/gitlab-org/ruby/gems/gitlab-triage/#comment-action) allows for Ruby interpolation via the `#{}` syntax, which can then be combined with GitLab's [quick actions](https://docs.gitlab.com/user/project/quick_actions/) to do something completely custom.
 
 For this policy (which is a real policy from our `triage-ops` repo), we defined some Ruby helpers:
 
@@ -170,11 +170,11 @@ Then, a couple months back, I found the [`gitlabform`](https://gitlabform.github
 
 ---
 
-`gitlabform` is a **configuration-as-code** tool that allows you to define GitLab settings for projects and groups and then apply then programmatically. Essentially, it takes YAML-defined settings and turns them into batches of GitLab API requests. You can do as much or as little as you want; the `gitlabform` docs say you can configure things from basic project settings all the way to managing project members, pipeline schedules, and webhooks. It also supports configuring overrides for batches of subgroups and projects.
+[`gitlabform`](https://gitlabform.github.io/gitlabform/) is a **configuration-as-code** tool that allows you to define GitLab settings for projects and groups and then apply then programmatically. Essentially, it takes YAML-defined settings and turns them into batches of GitLab API requests. You can do as much or as little as you want; the `gitlabform` docs say you can configure things from [basic project settings](https://gitlabform.github.io/gitlabform/reference/settings/#project-settings) all the way to [managing project members](https://gitlabform.github.io/gitlabform/reference/members/), [pipeline schedules](https://gitlabform.github.io/gitlabform/reference/pipeline_schedules/), and [webhooks](https://gitlabform.github.io/gitlabform/reference/webhooks/). It also supports configuring [overrides](https://gitlabform.github.io/gitlabform/reference/#configuration-hierarchy) for batches of subgroups and projects.
 
 For our pilot, I kept things simple and just configured a bunch of settings that I commonly apply to every new project I create: [fast-forward merge](https://docs.gitlab.com/user/project/merge_requests/methods/#fast-forward-merge) with [automatic rebase](https://docs.gitlab.com/user/project/merge_requests/methods/#automatic-rebase-before-merge), [push rules](https://docs.gitlab.com/user/project/repository/push_rules/#verify-users) to restrict committer emails, [squash-merges](https://docs.gitlab.com/user/project/merge_requests/squash_and_merge/#configure-squash-options-for-a-project), [branch protections](https://docs.gitlab.com/user/project/repository/branches/protected/#protect-a-branch), and so on. I also took the opportunity to configure some things I previously hadn't bothered doing on lots of projects, like [squash-commit message templates](https://docs.gitlab.com/user/project/merge_requests/commit_templates/#supported-variables-in-commit-templates) and [MR title regexes](https://docs.gitlab.com/user/project/merge_requests/title_validation/).
 
-I then set up a simple `preview`-`deploy` CI pipeline to run the prebuilt `gitlabform` Docker image with our settings, created an access token, and just like that, all of our rules were deployed to the hundreds of projects in our GitLab organization!
+I then set up a simple `preview`-`deploy` CI pipeline to run the prebuilt `gitlabform` Docker image with our settings, created an access token, and just like that, all of our rules were deployed to the hundreds of projects across our GitLab organization!
 
 I think this will be a very powerful tool for enforcing organization-wide standards without a lot of administrative overhead. Changing the standard is as easy as updating the YAML config file and running a new pipeline.
 
